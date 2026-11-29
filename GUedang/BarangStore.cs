@@ -179,7 +179,7 @@ namespace GUedang
             }
             catch (JsonException)
             {
-                // File rusak: simpan cadangan lalu mulai kosong
+                
                 File.Copy(_file, _file + ".rusak", true);
                 _cache = new();
             }

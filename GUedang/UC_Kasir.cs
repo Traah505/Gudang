@@ -31,7 +31,7 @@ namespace GUedang
         public UC_Kasir()
         {
             InitializeComponent();
-            PintasanMenu.Pasang(this, true, "Dashboard", "Keranjang belanja", "Riwayat transaksi", "Ganti password");
+          
 
             
             // Buat objek terlebih dahulu

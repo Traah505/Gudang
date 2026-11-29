@@ -83,7 +83,7 @@ namespace GUedang
             };
             var btnTutup = new Button { Text = "Tutup", Width = 100, Height = 36, DialogResult = DialogResult.Cancel };
             var btnCetak = new Button { Text = "Cetak", Width = 100, Height = 36 };
-            btnCetak.Click += (s, e) => Cetak(teks);
+            btnCetak.Click += (s, e) => Cetak(teks, t);
             pnl.Controls.Add(btnTutup);
             pnl.Controls.Add(btnCetak);
 
@@ -93,30 +93,61 @@ namespace GUedang
             f.ShowDialog(owner);
         }
 
-        private static void Cetak(string teks)
+        private static void Cetak(string teks, Transaksi t)
         {
             try
             {
-                var lines = teks.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+                var lines = teks.Split(
+                    new[] { "\r\n", "\n" },
+                    StringSplitOptions.None
+                );
+
                 using var font = new Font("Consolas", 8F);
                 using var pd = new PrintDocument();
-                pd.DefaultPageSettings.PaperSize = new PaperSize("Struk", 227, 1000); // ± 58mm
-                pd.DefaultPageSettings.Margins = new Margins(5, 5, 10, 10);
+
+                pd.DefaultPageSettings.PaperSize =
+                    new PaperSize("Struk", 227, 1000);
+
+                pd.DefaultPageSettings.Margins =
+                    new Margins(5, 5, 10, 10);
+
                 pd.PrintPage += (s, e) =>
                 {
                     float y = e.MarginBounds.Top;
+
                     foreach (var line in lines)
                     {
-                        e.Graphics!.DrawString(line, font, Brushes.Black, e.MarginBounds.Left, y);
+                        e.Graphics!.DrawString(
+                            line,
+                            font,
+                            Brushes.Black,
+                            e.MarginBounds.Left,
+                            y
+                        );
+
                         y += font.GetHeight(e.Graphics);
                     }
+
                     e.HasMorePages = false;
                 };
+
                 pd.Print();
+
+                // LOG CETAK STRUK BERHASIL
+                AktivitasStore.Catat(
+                    t.Kasir,
+                    "Kasir",
+                    $"Cetak struk | Kode transaksi: {t.Kode}"
+                );
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Gagal mencetak: " + ex.Message, "Cetak", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Gagal mencetak: " + ex.Message,
+                    "Cetak",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
         }
     }

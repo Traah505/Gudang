@@ -23,7 +23,6 @@
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             tlpRoot = new TableLayoutPanel();
             pnlJudul = new RoundedPanelUI();
-            btnHapusSemua = new RoundedButtonUI();
             lblSub = new Label();
             lblJudul = new Label();
             tlpContent = new TableLayoutPanel();
@@ -115,7 +114,6 @@
             pnlJudul.AccentColor = Color.Transparent;
             pnlJudul.BackColor = Color.White;
             pnlJudul.BorderColor = Color.FromArgb(214, 228, 245);
-            pnlJudul.Controls.Add(btnHapusSemua);
             pnlJudul.Controls.Add(lblSub);
             pnlJudul.Controls.Add(lblJudul);
             pnlJudul.Location = new Point(27, 30);
@@ -124,23 +122,6 @@
             pnlJudul.Radius = 18;
             pnlJudul.Size = new Size(1779, 92);
             pnlJudul.TabIndex = 0;
-            // 
-            // btnHapusSemua
-            // 
-            btnHapusSemua.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnHapusSemua.BackColor = Color.White;
-            btnHapusSemua.BorderColor = Color.FromArgb(214, 69, 65);
-            btnHapusSemua.FlatStyle = FlatStyle.Flat;
-            btnHapusSemua.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-            btnHapusSemua.ForeColor = Color.FromArgb(214, 69, 65);
-            btnHapusSemua.HoverColor = Color.FromArgb(253, 236, 235);
-            btnHapusSemua.Location = new Point(1511, 15);
-            btnHapusSemua.Margin = new Padding(6, 5, 6, 5);
-            btnHapusSemua.Name = "btnHapusSemua";
-            btnHapusSemua.Size = new Size(217, 61);
-            btnHapusSemua.TabIndex = 0;
-            btnHapusSemua.Text = "Hapus Semua";
-            btnHapusSemua.UseVisualStyleBackColor = false;
             // 
             // lblSub
             // 
@@ -306,7 +287,7 @@
             txtKode.Location = new Point(0, 42);
             txtKode.Margin = new Padding(0, 0, 13, 0);
             txtKode.Name = "txtKode";
-            txtKode.PlaceholderText = "Scan / ketik kode";
+            txtKode.PlaceholderText = "Ketik kode";
             txtKode.Size = new Size(191, 34);
             txtKode.TabIndex = 4;
             // 
@@ -384,7 +365,7 @@
             dataGridViewCellStyle2.BackColor = Color.AliceBlue;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle2.ForeColor = Color.MidnightBlue;
-            dataGridViewCellStyle2.SelectionBackColor = Color.LightSkyBlue;
+            dataGridViewCellStyle2.SelectionBackColor = Color.White;
             dataGridViewCellStyle2.SelectionForeColor = Color.Black;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvProduk.DefaultCellStyle = dataGridViewCellStyle2;
@@ -500,8 +481,8 @@
             dataGridViewCellStyle3.BackColor = Color.AliceBlue;
             dataGridViewCellStyle3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle3.ForeColor = Color.RoyalBlue;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.SelectionBackColor = Color.AliceBlue;
+            dataGridViewCellStyle3.SelectionForeColor = Color.RoyalBlue;
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
             dgvKeranjang.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvKeranjang.ColumnHeadersHeight = 40;
@@ -511,7 +492,7 @@
             dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle4.ForeColor = Color.MidnightBlue;
-            dataGridViewCellStyle4.SelectionBackColor = Color.LightBlue;
+            dataGridViewCellStyle4.SelectionBackColor = Color.White;
             dataGridViewCellStyle4.SelectionForeColor = Color.DarkSlateGray;
             dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
             dgvKeranjang.DefaultCellStyle = dataGridViewCellStyle4;
@@ -752,7 +733,7 @@
             cmbMetode.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMetode.Font = new Font("Segoe UI", 10F);
             cmbMetode.FormattingEnabled = true;
-            cmbMetode.Items.AddRange(new object[] { "Tunai", "QRIS", "Transfer" });
+            cmbMetode.Items.AddRange(new object[] { "Tunai", "Transfer" });
             cmbMetode.Location = new Point(247, 206);
             cmbMetode.Margin = new Padding(0);
             cmbMetode.Name = "cmbMetode";
@@ -902,7 +883,6 @@
 
         private System.Windows.Forms.TableLayoutPanel tlpRoot;
         private RoundedPanelUI pnlJudul;
-        private RoundedButtonUI btnHapusSemua;
         private System.Windows.Forms.Label lblSub;
         private System.Windows.Forms.Label lblJudul;
         private System.Windows.Forms.TableLayoutPanel tlpContent;

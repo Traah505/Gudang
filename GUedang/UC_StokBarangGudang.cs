@@ -292,7 +292,11 @@ namespace GUedang
                     "Penyesuaian Stok", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            AktivitasStore.Catat(
+    Session.UserAktif.Nama,
+    "Gudang",
+    "Penyesuaian stok"
+);
             MessageBox.Show("Penyesuaian stok berhasil disimpan.", "Penyesuaian Stok",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             MuatData();
@@ -318,7 +322,11 @@ namespace GUedang
 
             b.StokMinimum = (int)nudMinBaru.Value;
             BarangStore.Simpan(b);
-
+            AktivitasStore.Catat(
+    Session.UserAktif.Nama,
+    "Gudang",
+    "Penyesuaian stok minimum"
+);
             MessageBox.Show("Stok minimum berhasil diubah.", "Stok Minimum",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             MuatData();

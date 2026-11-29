@@ -14,6 +14,16 @@ namespace GUedang
 {
     public partial class Admin : UserControl
     {
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape)
+            {
+                roundedButton1.PerformClick();
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
         public Admin(string namaUser)
         {
             InitializeComponent();
@@ -37,6 +47,26 @@ namespace GUedang
                 label2,           // "Selamat datang, ..."
                 panel2,           // garis pemisah hitam
                 roundedButton1);  // tombol Keluar
+
+            this.Load += (s, e) =>
+            {
+                Form form = this.FindForm();
+
+                if (form != null)
+                {
+                    form.KeyPreview = true;
+
+                    form.KeyDown += (sender, ev) =>
+                    {
+                        if (ev.KeyCode == Keys.Escape || ev.KeyCode == Keys.D0
+                            || ev.KeyCode == Keys.NumPad0)
+                        {
+                            ev.SuppressKeyPress = true;
+                            roundedButton1.PerformClick();
+                        }
+                    };
+                }
+            };
         }
 
         private static void PindahkanKeLatar(Control latar, params Control[] daftar)
@@ -128,8 +158,6 @@ namespace GUedang
             DialogResult hasil = MessageBox.Show("Apakah Anda yakin ingin keluar?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (hasil == DialogResult.Yes)
             {
-                Sesi.Logout();
-               
                 if (Session.UserAktif != null)
                 {
                     AktivitasStore.Catat(
@@ -138,6 +166,9 @@ namespace GUedang
                         "Logout"
                     );
                 }
+                Sesi.Logout();
+               
+              
                 Form admin = this.FindForm();
                 LoginAkun dashboardLogin = new LoginAkun();
                 dashboardLogin.Show();

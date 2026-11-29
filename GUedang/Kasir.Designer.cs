@@ -43,9 +43,9 @@
             pictureBox1 = new PictureBox();
             panel2 = new Panel();
             roundedButton1 = new RoundedButton();
-            pictureBox2 = new PictureBox();
             label2 = new Label();
             lblKasir1 = new Label();
+            pictureBox2 = new PictureBox();
             pictureBox5 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -222,19 +222,10 @@
             roundedButton1.UseVisualStyleBackColor = false;
             roundedButton1.Click += roundedButton1_Click_2;
             // 
-            // pictureBox2
-            // 
-            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(449, 35);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(66, 53);
-            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox2.TabIndex = 6;
-            pictureBox2.TabStop = false;
-            // 
             // label2
             // 
             label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
             label2.Location = new Point(449, 102);
             label2.Name = "label2";
             label2.Size = new Size(182, 25);
@@ -243,6 +234,7 @@
             // 
             // lblKasir1
             // 
+            lblKasir1.BackColor = Color.Transparent;
             lblKasir1.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             lblKasir1.Location = new Point(521, 35);
             lblKasir1.Margin = new Padding(4, 0, 4, 0);
@@ -251,6 +243,17 @@
             lblKasir1.TabIndex = 3;
             lblKasir1.Text = "Kasir ";
             lblKasir1.Click += lblKasir1_Click;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.BackColor = Color.Transparent;
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(449, 35);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(66, 53);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 6;
+            pictureBox2.TabStop = false;
             // 
             // pictureBox5
             // 
@@ -267,7 +270,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
+            BackColor = Color.Transparent;
             Controls.Add(panel1);
             Controls.Add(panelKasirHalaman);
             Margin = new Padding(4, 5, 4, 5);

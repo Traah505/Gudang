@@ -130,6 +130,8 @@ namespace GUedang
             g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.RoyalBlue;
             g.DefaultCellStyle.BackColor = Color.AliceBlue;
             g.DefaultCellStyle.ForeColor = Color.RoyalBlue;
+            g.DefaultCellStyle.SelectionBackColor = Color.LightBlue;
+            g.DefaultCellStyle.SelectionForeColor = Color.RoyalBlue;
             foreach (var k in kolom)
                 g.Columns.Add("col" + k.Replace(" ", ""), k);
             return g;

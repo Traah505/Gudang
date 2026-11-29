@@ -31,7 +31,9 @@ namespace GUedang
         public UC_Kasir()
         {
             InitializeComponent();
+            PintasanMenu.Pasang(this, true, "Dashboard", "Keranjang belanja", "Riwayat transaksi", "Ganti password");
 
+            
             // Buat objek terlebih dahulu
             _ucKeranjang = new UC_KRNJGBLNJKasir();
             _ucRiwayat = new UC_RIWYTTRNKSIKasir();
@@ -88,17 +90,52 @@ namespace GUedang
 
             TampilkanHalaman(_ucRiwayat);
         }
+        private Form formShortcut;
 
+        private void UC_Kasir_Load(object sender, EventArgs e)
+        {
+            formShortcut = this.FindForm();
+
+            if (formShortcut != null)
+            {
+                formShortcut.KeyPreview = true;
+                formShortcut.KeyDown += FormShortcut_KeyDown;
+            }
+        }
+
+        private void FormShortcut_KeyDown(object sender, KeyEventArgs e)
+        {
+            switch (e.KeyCode)
+            {
+                case Keys.F1:
+                    roundedButtonDSHBRDKasir.PerformClick();
+                    break;
+
+                case Keys.F2:
+                    roundedButtonKRNJGBLNJKasir.PerformClick();
+                    break;
+
+                case Keys.F3:
+                    roundedButtonRIWYTTRNKSIKasir.PerformClick();
+                    break;
+
+                case Keys.F4:
+                    roundedButtonGANTIPWKasir.PerformClick();
+                    break;
+
+                default:
+                    return;
+            }
+
+            e.SuppressKeyPress = true;
+        }
 
         private void panelKasir_Paint(object sender, PaintEventArgs e)
         {
 
         }
         
-        private void UC_Kasir_Load(object sender, EventArgs e)
-        {
-
-        }
+       
         private void btnKeranjang_Click(object sender, EventArgs e) => TampilkanMenu(_ucKeranjang);
         private void btnRiwayat_Click(object sender, EventArgs e) => TampilkanMenu(_ucRiwayat);
         private void roundedButtonGANTIPWKasir_Click(object sender, EventArgs e)

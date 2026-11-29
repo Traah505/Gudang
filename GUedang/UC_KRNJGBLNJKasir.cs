@@ -68,7 +68,7 @@ namespace GUedang
             btnTambahQty.Click += (s, ev) => UbahQty(+1);
             btnKurang.Click += (s, ev) => UbahQty(-1);
             btnHapusItem.Click += (s, ev) => HapusItem();
-            btnHapusSemua.Click += (s, ev) => Kosongkan(true);
+
             btnBatal.Click += (s, ev) => Kosongkan(true);
 
             // pembayaran
@@ -289,7 +289,17 @@ namespace GUedang
                 MessageBox.Show("Kosongkan keranjang dan batalkan transaksi ini?", "Konfirmasi",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
+            // LOG TRANSAKSI DIBATALKAN
+            if (konfirmasi && _keranjang.Count > 0)
+            {
+                int jumlahBarang = _keranjang.Sum(x => x.Qty);
 
+                AktivitasStore.Catat(
+                    Session.UserAktif.Nama,
+                    "Kasir",
+                    $"Transaksi dibatalkan sebelum pembayaran | Jumlah barang: {jumlahBarang}"
+                );
+            }
             _keranjang.Clear();
             _updating = true;
             txtDiskon.Clear();
@@ -446,11 +456,33 @@ namespace GUedang
             // cek stok + kurangi stok + simpan, semua dilakukan oleh store
             if (!TransaksiStore.Simpan(trx, out string error))
             {
-                MessageBox.Show(error, "Transaksi gagal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AktivitasStore.Catat(
+                    Session.UserAktif.Nama,
+                    "Kasir",
+                    $"Gagal transaksi | {trx.Kode} | {error}"
+                );
+
+                MessageBox.Show(error, "Transaksi gagal",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+
                 MuatProduk();
                 return;
             }
+            // LOG TRANSAKSI BERHASIL
+            int jumlahBarang = trx.Detail.Sum(x => x.Qty);
 
+            AktivitasStore.Catat(
+                Session.UserAktif.Nama,
+                "Kasir",
+                $"Transaksi berhasil | {trx.Kode} | Total: {Rp(total)} | Jumlah barang: {jumlahBarang}"
+            );
+
+            // LOG PEMBAYARAN
+            AktivitasStore.Catat(
+                Session.UserAktif.Nama,
+                "Kasir",
+                $"Pembayaran berhasil | {trx.Kode} | Metode: {metode} | Bayar: {Rp(bayar)} | Kembalian: {Rp(bayar - total)}"
+            );
             Kosongkan(false);
             MuatProduk();
 
@@ -497,5 +529,7 @@ namespace GUedang
 
         // handler yang dirujuk Designer (hapus jika sudah ada di file Anda)
         private void tlpRoot_Paint(object? sender, PaintEventArgs e) { }
+
+       
     }
 }

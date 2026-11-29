@@ -46,6 +46,7 @@
             lblRataNilai = new Label();
             lblRataJudul = new Label();
             pnlFilter = new RoundedPanelUI();
+            txtKasir = new TextBox();
             cmbRentang = new ComboBox();
             lblDari = new Label();
             dtpDari = new DateTimePicker();
@@ -78,7 +79,6 @@
             colTQty = new DataGridViewTextBoxColumn();
             colTOmzet = new DataGridViewTextBoxColumn();
             lblTopJudul = new Label();
-            txtKasir = new TextBox();
             tlpRoot.SuspendLayout();
             pnlJudul.SuspendLayout();
             tlpContent.SuspendLayout();
@@ -434,6 +434,16 @@
             pnlFilter.Size = new Size(1779, 87);
             pnlFilter.TabIndex = 1;
             // 
+            // txtKasir
+            // 
+            txtKasir.Font = new Font("Segoe UI", 10F);
+            txtKasir.Location = new Point(870, 34);
+            txtKasir.Margin = new Padding(0);
+            txtKasir.Name = "txtKasir";
+            txtKasir.PlaceholderText = "Cari Kasir...";
+            txtKasir.Size = new Size(222, 34);
+            txtKasir.TabIndex = 8;
+            // 
             // cmbRentang
             // 
             cmbRentang.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -561,8 +571,8 @@
             dataGridViewCellStyle1.BackColor = Color.RoyalBlue;
             dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = Color.White;
-            dataGridViewCellStyle1.SelectionForeColor = Color.RoyalBlue;
+            dataGridViewCellStyle1.SelectionBackColor = Color.RoyalBlue;
+            dataGridViewCellStyle1.SelectionForeColor = Color.White;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvTrx.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvTrx.ColumnHeadersHeight = 40;
@@ -572,8 +582,8 @@
             dataGridViewCellStyle2.BackColor = Color.AliceBlue;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle2.ForeColor = Color.RoyalBlue;
-            dataGridViewCellStyle2.SelectionBackColor = Color.RoyalBlue;
-            dataGridViewCellStyle2.SelectionForeColor = Color.AliceBlue;
+            dataGridViewCellStyle2.SelectionBackColor = Color.AliceBlue;
+            dataGridViewCellStyle2.SelectionForeColor = Color.MidnightBlue;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvTrx.DefaultCellStyle = dataGridViewCellStyle2;
             dgvTrx.Dock = DockStyle.Fill;
@@ -694,8 +704,8 @@
             dataGridViewCellStyle3.BackColor = Color.DarkGreen;
             dataGridViewCellStyle3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle3.ForeColor = Color.MintCream;
-            dataGridViewCellStyle3.SelectionBackColor = Color.MintCream;
-            dataGridViewCellStyle3.SelectionForeColor = Color.DarkGreen;
+            dataGridViewCellStyle3.SelectionBackColor = Color.DarkGreen;
+            dataGridViewCellStyle3.SelectionForeColor = Color.Ivory;
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
             dgvDetail.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvDetail.ColumnHeadersHeight = 40;
@@ -705,8 +715,8 @@
             dataGridViewCellStyle4.BackColor = Color.Honeydew;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle4.ForeColor = Color.SeaGreen;
-            dataGridViewCellStyle4.SelectionBackColor = Color.SeaGreen;
-            dataGridViewCellStyle4.SelectionForeColor = Color.Honeydew;
+            dataGridViewCellStyle4.SelectionBackColor = Color.Honeydew;
+            dataGridViewCellStyle4.SelectionForeColor = Color.SeaGreen;
             dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
             dgvDetail.DefaultCellStyle = dataGridViewCellStyle4;
             dgvDetail.EnableHeadersVisualStyles = false;
@@ -809,8 +819,8 @@
             dataGridViewCellStyle5.BackColor = Color.Teal;
             dataGridViewCellStyle5.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle5.ForeColor = Color.LightCyan;
-            dataGridViewCellStyle5.SelectionBackColor = Color.LightCyan;
-            dataGridViewCellStyle5.SelectionForeColor = Color.Teal;
+            dataGridViewCellStyle5.SelectionBackColor = Color.Teal;
+            dataGridViewCellStyle5.SelectionForeColor = Color.LightCyan;
             dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
             dgvTop.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvTop.ColumnHeadersHeight = 40;
@@ -820,8 +830,8 @@
             dataGridViewCellStyle6.BackColor = Color.Azure;
             dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle6.ForeColor = Color.DarkCyan;
-            dataGridViewCellStyle6.SelectionBackColor = Color.DarkCyan;
-            dataGridViewCellStyle6.SelectionForeColor = Color.Azure;
+            dataGridViewCellStyle6.SelectionBackColor = Color.Azure;
+            dataGridViewCellStyle6.SelectionForeColor = Color.DarkCyan;
             dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
             dgvTop.DefaultCellStyle = dataGridViewCellStyle6;
             dgvTop.EnableHeadersVisualStyles = false;
@@ -871,16 +881,6 @@
             lblTopJudul.TabIndex = 1;
             lblTopJudul.Text = "5 Barang Terlaris";
             lblTopJudul.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // txtKasir
-            // 
-            txtKasir.Font = new Font("Segoe UI", 10F);
-            txtKasir.Location = new Point(870, 34);
-            txtKasir.Margin = new Padding(0);
-            txtKasir.Name = "txtKasir";
-            txtKasir.PlaceholderText = "Cari Kasir...";
-            txtKasir.Size = new Size(222, 34);
-            txtKasir.TabIndex = 8;
             // 
             // UC_Laporan
             // 

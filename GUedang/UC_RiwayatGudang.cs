@@ -29,7 +29,7 @@ namespace GUedang
             cmbJenis.SelectedIndexChanged += (s, e) => MuatData();
             txtCari.TextChanged += (s, e) => MuatData();
             dgvRiwayat.CellFormatting += dgvRiwayat_CellFormatting;
-            dgvRiwayat.CellDoubleClick += dgvRiwayat_CellDoubleClick;
+           
             VisibleChanged += (s, e) => { if (Visible) MuatData(); };
             HandleCreated += (s, e) => { BarangStore.DataChanged -= OnDataChanged; BarangStore.DataChanged += OnDataChanged; };
             HandleDestroyed += (s, e) => BarangStore.DataChanged -= OnDataChanged;
@@ -143,17 +143,7 @@ namespace GUedang
         }
 
         // ================= KLIK 2X => KARTU STOK =================
-        private void dgvRiwayat_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0) return;
-
-            string? idBaris = dgvRiwayat.Rows[e.RowIndex].Tag as string;
-            var entri = StoreRiwayatGudang.Semua().FirstOrDefault(x => x.Id == idBaris);
-            if (entri == null) return;
-
-            using var f = new FormKartuStok(entri.KodeBarang, entri.NamaBarang, entri.Id);
-            f.ShowDialog(FindForm());
-        }
+      
 
         // ================= WARNA KOLOM JENIS & JUMLAH =================
         private void dgvRiwayat_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)

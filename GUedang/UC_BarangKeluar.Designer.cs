@@ -693,8 +693,8 @@
             dataGridViewCellStyle2.BackColor = Color.AliceBlue;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle2.ForeColor = Color.RoyalBlue;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.White;
+            dataGridViewCellStyle2.SelectionForeColor = Color.Black;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvRiwayat.DefaultCellStyle = dataGridViewCellStyle2;
             dgvRiwayat.Dock = DockStyle.Fill;

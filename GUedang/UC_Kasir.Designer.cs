@@ -33,11 +33,11 @@
             roundedButtonRIWYTTRNKSIKasir = new RoundedButton();
             roundedButtonGANTIPWKasir = new RoundedButton();
             roundedButtonKRNJGBLNJKasir = new RoundedButton();
-            pictureBox1 = new PictureBox();
             roundedButtonDSHBRDKasir = new RoundedButton();
             panelKasir = new RoundedPanel();
+            pictureBox2 = new PictureBox();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -47,8 +47,8 @@
             panel1.Controls.Add(roundedButtonRIWYTTRNKSIKasir);
             panel1.Controls.Add(roundedButtonGANTIPWKasir);
             panel1.Controls.Add(roundedButtonKRNJGBLNJKasir);
-            panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(roundedButtonDSHBRDKasir);
+            panel1.Controls.Add(pictureBox2);
             panel1.Location = new Point(0, 0);
             panel1.Margin = new Padding(4, 5, 4, 5);
             panel1.Name = "panel1";
@@ -100,17 +100,6 @@
             roundedButtonKRNJGBLNJKasir.UseVisualStyleBackColor = false;
             roundedButtonKRNJGBLNJKasir.Click += roundedButtonKRNJGBLNJKasir_Click;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(0, 100);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(195, 422);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 7;
-            pictureBox1.TabStop = false;
-            // 
             // roundedButtonDSHBRDKasir
             // 
             roundedButtonDSHBRDKasir.BackColor = Color.Navy;
@@ -137,6 +126,17 @@
             panelKasir.TabIndex = 2;
             panelKasir.Paint += panelKasir_Paint;
             // 
+            // pictureBox2
+            // 
+            pictureBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(0, 25);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(201, 501);
+            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox2.TabIndex = 10;
+            pictureBox2.TabStop = false;
+            // 
             // UC_Kasir
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -148,7 +148,7 @@
             Size = new Size(1199, 522);
             Load += UC_Kasir_Load;
             panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
         }
 
@@ -160,6 +160,6 @@
         private RoundedButton roundedButtonDSHBRDKasir;
         private RoundedPanel panelKasir;
         private RoundedButton roundedButtonGANTIPWKasir;
-        private PictureBox pictureBox1;
+        private PictureBox pictureBox2;
     }
 }

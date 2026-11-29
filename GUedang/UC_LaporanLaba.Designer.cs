@@ -62,9 +62,9 @@
             colMargin = new DataGridViewTextBoxColumn();
             lblTabelJudul = new Label();
             pnlChart = new RoundedPanelUI();
+            mBCLaba = new MiniBarChartUI();
             lblTerbaik = new Label();
             lblChartJudul = new Label();
-            mBCLaba = new MiniBarChartUI();
             tlpRoot.SuspendLayout();
             pnlJudul.SuspendLayout();
             tlpContent.SuspendLayout();
@@ -546,8 +546,8 @@
             dataGridViewCellStyle2.BackColor = Color.RoyalBlue;
             dataGridViewCellStyle2.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle2.ForeColor = Color.AliceBlue;
-            dataGridViewCellStyle2.SelectionBackColor = Color.AliceBlue;
-            dataGridViewCellStyle2.SelectionForeColor = Color.RoyalBlue;
+            dataGridViewCellStyle2.SelectionBackColor = Color.RoyalBlue;
+            dataGridViewCellStyle2.SelectionForeColor = Color.AliceBlue;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvLaba.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvLaba.ColumnHeadersHeight = 40;
@@ -660,6 +660,17 @@
             pnlChart.Size = new Size(712, 1048);
             pnlChart.TabIndex = 1;
             // 
+            // mBCLaba
+            // 
+            mBCLaba.AccessibleDescription = "Laba";
+            mBCLaba.BackColor = Color.White;
+            mBCLaba.BarColor = Color.FromArgb(30, 136, 229);
+            mBCLaba.Location = new Point(204, 676);
+            mBCLaba.Name = "mBCLaba";
+            mBCLaba.Size = new Size(112, 34);
+            mBCLaba.TabIndex = 3;
+            mBCLaba.Text = "miniBarChartui1";
+            // 
             // lblTerbaik
             // 
             lblTerbaik.BackColor = Color.Transparent;
@@ -687,17 +698,6 @@
             lblChartJudul.TabIndex = 2;
             lblChartJudul.Text = "Grafik Laba";
             lblChartJudul.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // mBCLaba
-            // 
-            mBCLaba.AccessibleDescription = "Laba";
-            mBCLaba.BackColor = Color.White;
-            mBCLaba.BarColor = Color.FromArgb(30, 136, 229);
-            mBCLaba.Location = new Point(204, 676);
-            mBCLaba.Name = "mBCLaba";
-            mBCLaba.Size = new Size(112, 34);
-            mBCLaba.TabIndex = 3;
-            mBCLaba.Text = "miniBarChartui1";
             // 
             // UC_LaporanLaba
             // 

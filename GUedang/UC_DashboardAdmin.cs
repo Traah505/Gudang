@@ -13,6 +13,7 @@ namespace GUedang
         public UC_DashboardAdmin()
         {
             InitializeComponent();
+          
         }
 
         private void roundedButtonDashboard_Click(object sender, EventArgs e)
@@ -100,7 +101,55 @@ namespace GUedang
         {
 
         }
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            Keys key = keyData & Keys.KeyCode;
 
+            switch (key)
+            {
+                case Keys.F1:
+                case Keys.NumPad1:
+                    roundedButtonDashboard.PerformClick();
+                    return true;
+
+                case Keys.F2:
+                case Keys.NumPad2:
+                    roundedButtonUser.PerformClick();
+                    return true;
+
+                case Keys.F3:
+                case Keys.NumPad3:
+                    roundedButtonBarang.PerformClick();
+                    return true;
+
+                case Keys.F4:
+                case Keys.NumPad4:
+                    roundedButtonLaporan.PerformClick();
+                    return true;
+
+                case Keys.F5:
+                case Keys.NumPad5:
+                    roundedButtonRiwayat.PerformClick();
+                    return true;
+
+                case Keys.F6:
+                case Keys.NumPad6:
+                    roundedButtonLaporanAktivitas.PerformClick();
+                    return true;
+
+                case Keys.F7:
+                case Keys.NumPad7:
+                    roundedButtonLaba.PerformClick();
+                    return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+        private void UC_DashboardAdmin_Load(object sender, EventArgs e)
+        {
+           
+            // Kode lama kamu tetap di sini
+        }
         private void pictureBox3_Click(object sender, EventArgs e)
         {
 
@@ -140,10 +189,7 @@ namespace GUedang
 
         }
 
-        private void UC_DashboardAdmin_Load(object sender, EventArgs e)
-        {
-
-        }
+        
 
         private void roundedButtonLogoutKsir_Click(object sender, EventArgs e)
         {

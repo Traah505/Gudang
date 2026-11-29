@@ -13,6 +13,7 @@ namespace GUedang
         public UC_Gudang()
         {
             InitializeComponent();
+           
         }
         private void TampilkanHalaman(UserControl Halaman)
         {
@@ -22,10 +23,7 @@ namespace GUedang
         }
 
 
-        private void UC_Gudang_Load(object sender, EventArgs e)
-        {
-
-        }
+      
         private void ResetButtonColors()
         {
             roundedButtonGudang.BackColor = Color.Navy;
@@ -35,7 +33,81 @@ namespace GUedang
             roundedButtonGNTPWGD.BackColor = Color.Navy;
 
         }
+        private Form formShortcut;
 
+      
+
+        private void UC_Gudang_Load(object sender, EventArgs e)
+        {
+            formShortcut = this.FindForm();
+
+            if (formShortcut != null)
+            {
+                formShortcut.KeyPreview = true;
+
+                formShortcut.KeyDown -= FormShortcut_KeyDown;
+                formShortcut.KeyDown += FormShortcut_KeyDown;
+            }
+        }
+
+        private void FormShortcut_KeyDown(object sender, KeyEventArgs e)
+        {
+            switch (e.KeyCode)
+            {
+                case Keys.F1:
+                    roundedButtonGudang.PerformClick();
+                    break;
+
+                case Keys.F2:
+                    roundedButtonBRGMSK.PerformClick();
+                    break;
+
+                case Keys.F3:
+                    roundedButtonBRGKLR.PerformClick();
+                    break;
+
+                case Keys.F4:
+                    roundedButtonStok.PerformClick();
+                    break;
+
+                case Keys.F5:
+                    roundedButtonGNTPWGD.PerformClick();
+                    break;
+
+                default:
+                    return;
+            }
+
+            e.Handled = true;
+            e.SuppressKeyPress = true;
+        }
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            switch (keyData & Keys.KeyCode)
+            {
+                case Keys.F1:
+                    roundedButtonGudang.PerformClick();
+                    return true;
+
+                case Keys.F2:
+                    roundedButtonBRGMSK.PerformClick();
+                    return true;
+
+                case Keys.F3:
+                    roundedButtonBRGKLR.PerformClick();
+                    return true;
+
+                case Keys.F4:
+                    roundedButtonStok.PerformClick();
+                    return true;
+
+                case Keys.F5:
+                    roundedButtonGNTPWGD.PerformClick();
+                    return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
         private void roundedButtonGudang_Click(object sender, EventArgs e)
         {
             ResetButtonColors();

@@ -12,7 +12,43 @@ namespace GUedang
         {
             InitializeComponent();
 
-            this.AcceptButton = btnLogin;
+            // Enter pada Nama pindah ke Password
+            txtNama.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    txtPassword.Focus();
+                }
+            };
+            txtPassword.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Space)
+                {
+                    e.SuppressKeyPress = true;
+                    chkLihatPassword.Checked = !chkLihatPassword.Checked;
+                }
+            };
+            // Enter pada Password menjalankan Login
+            txtPassword.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    btnLogin.PerformClick();
+                }
+            };
+
+            // Esc menjalankan Exit
+            this.KeyPreview = true;
+            this.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Escape)
+                {
+                    e.SuppressKeyPress = true;
+                    this.Close();
+                }
+            };
 
 
         }
@@ -23,7 +59,7 @@ namespace GUedang
             chkLihatPassword.CheckedChanged += chkLihatPassword_CheckedChanged_1
                 ;
 
-            AcceptButton = btnLogin;
+         
             txtPassword.UseSystemPasswordChar = true;
         }
 

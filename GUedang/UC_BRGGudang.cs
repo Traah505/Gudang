@@ -155,7 +155,11 @@ namespace GUedang
             // lengkapi riwayat yang dibaca halaman Riwayat Gudang (admin)
             StoreRiwayatGudang.CatatAtauPerbarui("Masuk", _terpilih.Kode, _terpilih.Nama,
                 jumlah, stokAkhir, supplier, keterangan);
-
+            AktivitasStore.Catat(
+    Session.UserAktif.Nama,
+    "Gudang",
+    "Barang masuk | " + supplier + " | " + jumlah + " pcs | " + _terpilih.Kode + " - " + _terpilih.Nama
+);
             // riwayat khusus halaman Barang Masuk
             BarangMasukStore.Tambah(new BarangMasuk
             {

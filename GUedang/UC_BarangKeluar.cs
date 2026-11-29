@@ -147,7 +147,11 @@ namespace GUedang
             string tujuan = cmbTujuan.SelectedItem?.ToString() ?? "";
             string keterangan = txtKeterangan.Text.Trim();
             string petugas = Session.UserAktif?.Nama ?? "";
-
+            AktivitasStore.Catat(
+    Session.UserAktif.Nama,
+    "Gudang",
+    "Barang keluar | " + tujuan + " | " + jumlah + " pcs | " + terbaru.Kode + " - " + terbaru.Nama
+);
             BarangKeluarStore.Tambah(new BarangKeluar
             {
                 Tanggal = DateTime.Now,

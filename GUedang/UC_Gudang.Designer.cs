@@ -32,13 +32,13 @@
             panel1 = new Panel();
             roundedButtonStok = new RoundedButton();
             roundedButtonGNTPWGD = new RoundedButton();
-            pictureBox1 = new PictureBox();
             roundedButtonBRGKLR = new RoundedButton();
             roundedButtonBRGMSK = new RoundedButton();
             roundedButtonGudang = new RoundedButton();
             panelGudang = new RoundedPanel();
+            pictureBox2 = new PictureBox();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -46,11 +46,11 @@
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel1.BackColor = Color.Navy;
             panel1.Controls.Add(roundedButtonStok);
-            panel1.Controls.Add(roundedButtonGNTPWGD);
-            panel1.Controls.Add(pictureBox1);
-            panel1.Controls.Add(roundedButtonBRGKLR);
             panel1.Controls.Add(roundedButtonBRGMSK);
+            panel1.Controls.Add(roundedButtonBRGKLR);
+            panel1.Controls.Add(roundedButtonGNTPWGD);
             panel1.Controls.Add(roundedButtonGudang);
+            panel1.Controls.Add(pictureBox2);
             panel1.Location = new Point(0, 0);
             panel1.Margin = new Padding(4, 5, 4, 5);
             panel1.Name = "panel1";
@@ -63,7 +63,7 @@
             roundedButtonStok.FlatAppearance.BorderSize = 0;
             roundedButtonStok.FlatStyle = FlatStyle.Flat;
             roundedButtonStok.ForeColor = Color.White;
-            roundedButtonStok.Location = new Point(20, 244);
+            roundedButtonStok.Location = new Point(29, 267);
             roundedButtonStok.Margin = new Padding(4, 5, 4, 5);
             roundedButtonStok.Name = "roundedButtonStok";
             roundedButtonStok.Size = new Size(203, 67);
@@ -78,7 +78,7 @@
             roundedButtonGNTPWGD.FlatAppearance.BorderSize = 0;
             roundedButtonGNTPWGD.FlatStyle = FlatStyle.Flat;
             roundedButtonGNTPWGD.ForeColor = Color.White;
-            roundedButtonGNTPWGD.Location = new Point(29, 321);
+            roundedButtonGNTPWGD.Location = new Point(29, 364);
             roundedButtonGNTPWGD.Margin = new Padding(4, 5, 4, 5);
             roundedButtonGNTPWGD.Name = "roundedButtonGNTPWGD";
             roundedButtonGNTPWGD.Size = new Size(203, 67);
@@ -87,24 +87,13 @@
             roundedButtonGNTPWGD.UseVisualStyleBackColor = false;
             roundedButtonGNTPWGD.Click += roundedButtonGNTPWGD_Click;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(3, 244);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(208, 478);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 9;
-            pictureBox1.TabStop = false;
-            // 
             // roundedButtonBRGKLR
             // 
             roundedButtonBRGKLR.BackColor = Color.Navy;
             roundedButtonBRGKLR.FlatAppearance.BorderSize = 0;
             roundedButtonBRGKLR.FlatStyle = FlatStyle.Flat;
             roundedButtonBRGKLR.ForeColor = Color.White;
-            roundedButtonBRGKLR.Location = new Point(29, 178);
+            roundedButtonBRGKLR.Location = new Point(29, 179);
             roundedButtonBRGKLR.Margin = new Padding(4, 5, 4, 5);
             roundedButtonBRGKLR.Name = "roundedButtonBRGKLR";
             roundedButtonBRGKLR.Size = new Size(203, 67);
@@ -153,6 +142,17 @@
             panelGudang.Size = new Size(717, 705);
             panelGudang.TabIndex = 2;
             // 
+            // pictureBox2
+            // 
+            pictureBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(0, 212);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(208, 510);
+            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox2.TabIndex = 8;
+            pictureBox2.TabStop = false;
+            // 
             // UC_Gudang
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -165,7 +165,7 @@
             Size = new Size(944, 725);
             Load += UC_Gudang_Load;
             panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
         }
 
@@ -178,6 +178,6 @@
         private RoundedButton roundedButtonGNTPWGD;
         private RoundedButton roundedButtonBRGKLR;
         private RoundedButton roundedButtonStok;
-        private PictureBox pictureBox1;
+        private PictureBox pictureBox2;
     }
 }

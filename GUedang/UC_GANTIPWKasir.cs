@@ -130,6 +130,12 @@ namespace GUedang
                     Peringatan(pesan, txtLama);
                     return;
                 }
+                AktivitasStore.Catat(
+    targetUser,
+    "Kasir",
+    "Mengganti password"
+                );
+
             }
             catch (Exception ex)
             {

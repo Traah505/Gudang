@@ -10,6 +10,16 @@ namespace GUedang
 {
     public partial class Gudang : UserControl
     {
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape)
+            {
+                roundedButton1.PerformClick();
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
         public Gudang()
         {
             InitializeComponent();

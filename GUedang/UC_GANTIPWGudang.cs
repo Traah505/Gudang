@@ -137,7 +137,11 @@ namespace GUedang
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+            AktivitasStore.Catat(
+    Session.UserAktif.Nama,
+    "Gudang",
+    "Ganti password"
+);
             MessageBox.Show("Password berhasil diubah.", "Ganti Password", MessageBoxButtons.OK, MessageBoxIcon.Information);
             BersihkanForm();
             PasswordBerubah?.Invoke(this, EventArgs.Empty);

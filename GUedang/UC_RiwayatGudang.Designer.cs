@@ -52,7 +52,6 @@
             txtCari = new TextBox();
             pnlTabel = new RoundedPanelUI();
             dgvRiwayat = new DataGridView();
-            lblTabelJudul = new Label();
             colNo = new DataGridViewTextBoxColumn();
             colWaktu = new DataGridViewTextBoxColumn();
             colJenis = new DataGridViewTextBoxColumn();
@@ -62,6 +61,7 @@
             colPihak = new DataGridViewTextBoxColumn();
             colKeterangan = new DataGridViewTextBoxColumn();
             colPetugas = new DataGridViewTextBoxColumn();
+            lblTabelJudul = new Label();
             tlpRoot.SuspendLayout();
             pnlJudul.SuspendLayout();
             tlpContent.SuspendLayout();
@@ -519,8 +519,8 @@
             dataGridViewCellStyle2.BackColor = Color.RoyalBlue;
             dataGridViewCellStyle2.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle2.ForeColor = Color.AliceBlue;
-            dataGridViewCellStyle2.SelectionBackColor = Color.AliceBlue;
-            dataGridViewCellStyle2.SelectionForeColor = Color.RoyalBlue;
+            dataGridViewCellStyle2.SelectionBackColor = Color.RoyalBlue;
+            dataGridViewCellStyle2.SelectionForeColor = Color.AliceBlue;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvRiwayat.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRiwayat.ColumnHeadersHeight = 40;
@@ -530,8 +530,8 @@
             dataGridViewCellStyle3.BackColor = Color.AliceBlue;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle3.ForeColor = Color.RoyalBlue;
-            dataGridViewCellStyle3.SelectionBackColor = Color.SkyBlue;
-            dataGridViewCellStyle3.SelectionForeColor = Color.AliceBlue;
+            dataGridViewCellStyle3.SelectionBackColor = Color.AliceBlue;
+            dataGridViewCellStyle3.SelectionForeColor = Color.MidnightBlue;
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgvRiwayat.DefaultCellStyle = dataGridViewCellStyle3;
             dgvRiwayat.Dock = DockStyle.Fill;
@@ -545,20 +545,6 @@
             dgvRiwayat.RowHeadersWidth = 62;
             dgvRiwayat.Size = new Size(1713, 920);
             dgvRiwayat.TabIndex = 0;
-            // 
-            // lblTabelJudul
-            // 
-            lblTabelJudul.BackColor = Color.Transparent;
-            lblTabelJudul.Dock = DockStyle.Top;
-            lblTabelJudul.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
-            lblTabelJudul.ForeColor = Color.FromArgb(13, 47, 110);
-            lblTabelJudul.Location = new Point(33, 27);
-            lblTabelJudul.Margin = new Padding(6, 0, 6, 0);
-            lblTabelJudul.Name = "lblTabelJudul";
-            lblTabelJudul.Size = new Size(1713, 65);
-            lblTabelJudul.TabIndex = 1;
-            lblTabelJudul.Text = "Riwayat Pergerakan Stok";
-            lblTabelJudul.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // colNo
             // 
@@ -631,6 +617,20 @@
             colPetugas.MinimumWidth = 8;
             colPetugas.Name = "colPetugas";
             colPetugas.ReadOnly = true;
+            // 
+            // lblTabelJudul
+            // 
+            lblTabelJudul.BackColor = Color.Transparent;
+            lblTabelJudul.Dock = DockStyle.Top;
+            lblTabelJudul.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
+            lblTabelJudul.ForeColor = Color.FromArgb(13, 47, 110);
+            lblTabelJudul.Location = new Point(33, 27);
+            lblTabelJudul.Margin = new Padding(6, 0, 6, 0);
+            lblTabelJudul.Name = "lblTabelJudul";
+            lblTabelJudul.Size = new Size(1713, 65);
+            lblTabelJudul.TabIndex = 1;
+            lblTabelJudul.Text = "Riwayat Pergerakan Stok";
+            lblTabelJudul.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // UC_RiwayatGudang
             // 

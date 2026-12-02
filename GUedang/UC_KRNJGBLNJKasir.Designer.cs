@@ -733,7 +733,7 @@
             cmbMetode.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMetode.Font = new Font("Segoe UI", 10F);
             cmbMetode.FormattingEnabled = true;
-            cmbMetode.Items.AddRange(new object[] { "Tunai", "Transfer" });
+            cmbMetode.Items.AddRange(new object[] { "Tunai" });
             cmbMetode.Location = new Point(247, 206);
             cmbMetode.Margin = new Padding(0);
             cmbMetode.Name = "cmbMetode";

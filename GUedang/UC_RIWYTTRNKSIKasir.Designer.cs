@@ -51,7 +51,6 @@
             dtpDari = new DateTimePicker();
             lblSampai = new Label();
             dtpSampai = new DateTimePicker();
-            cmbMetode = new ComboBox();
             txtCari = new TextBox();
             tlpMain = new TableLayoutPanel();
             pnlRiwayat = new RoundedPanelUI();
@@ -460,7 +459,6 @@
             pnlFilter.Controls.Add(dtpDari);
             pnlFilter.Controls.Add(lblSampai);
             pnlFilter.Controls.Add(dtpSampai);
-            pnlFilter.Controls.Add(cmbMetode);
             pnlFilter.Controls.Add(txtCari);
             pnlFilter.Location = new Point(0, 139);
             pnlFilter.Margin = new Padding(0, 0, 0, 23);
@@ -527,18 +525,6 @@
             dtpSampai.Name = "dtpSampai";
             dtpSampai.Size = new Size(197, 33);
             dtpSampai.TabIndex = 4;
-            // 
-            // cmbMetode
-            // 
-            cmbMetode.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbMetode.Font = new Font("Segoe UI", 10F);
-            cmbMetode.FormattingEnabled = true;
-            cmbMetode.Items.AddRange(new object[] { "Semua metode", "Tunai", "QRIS", "Transfer" });
-            cmbMetode.Location = new Point(878, 17);
-            cmbMetode.Margin = new Padding(0);
-            cmbMetode.Name = "cmbMetode";
-            cmbMetode.Size = new Size(214, 36);
-            cmbMetode.TabIndex = 5;
             // 
             // txtCari
             // 
@@ -1085,7 +1071,6 @@
         private System.Windows.Forms.DateTimePicker dtpDari;
         private System.Windows.Forms.Label lblSampai;
         private System.Windows.Forms.DateTimePicker dtpSampai;
-        private System.Windows.Forms.ComboBox cmbMetode;
         private System.Windows.Forms.TextBox txtCari;
         private System.Windows.Forms.TableLayoutPanel tlpMain;
         private RoundedPanelUI pnlRiwayat;

@@ -80,7 +80,6 @@
             btnGanti = new RoundedButtonUI();
             btnBatalGanti = new RoundedButtonUI();
             flowAksi = new FlowLayoutPanel();
-            btnResetPw = new RoundedButtonUI();
             btnStatus = new RoundedButtonUI();
             btnHapus = new RoundedButtonUI();
             lblKelolaJudul = new Label();
@@ -970,7 +969,6 @@
             // 
             flowAksi.BackColor = Color.White;
             tlpKelola.SetColumnSpan(flowAksi, 2);
-            flowAksi.Controls.Add(btnResetPw);
             flowAksi.Controls.Add(btnStatus);
             flowAksi.Controls.Add(btnHapus);
             flowAksi.Location = new Point(0, 185);
@@ -981,22 +979,6 @@
             flowAksi.TabIndex = 6;
             flowAksi.WrapContents = false;
             // 
-            // btnResetPw
-            // 
-            btnResetPw.BackColor = Color.White;
-            btnResetPw.BorderColor = Color.FromArgb(30, 136, 229);
-            btnResetPw.FlatStyle = FlatStyle.Flat;
-            btnResetPw.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-            btnResetPw.ForeColor = Color.FromArgb(30, 136, 229);
-            btnResetPw.HoverColor = Color.FromArgb(225, 240, 255);
-            btnResetPw.Location = new Point(0, 12);
-            btnResetPw.Margin = new Padding(0, 0, 13, 0);
-            btnResetPw.Name = "btnResetPw";
-            btnResetPw.Size = new Size(200, 38);
-            btnResetPw.TabIndex = 0;
-            btnResetPw.Text = "Reset Password";
-            btnResetPw.UseVisualStyleBackColor = false;
-            // 
             // btnStatus
             // 
             btnStatus.BackColor = Color.White;
@@ -1005,7 +987,7 @@
             btnStatus.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btnStatus.ForeColor = Color.FromArgb(30, 136, 229);
             btnStatus.HoverColor = Color.FromArgb(225, 240, 255);
-            btnStatus.Location = new Point(213, 12);
+            btnStatus.Location = new Point(0, 12);
             btnStatus.Margin = new Padding(0, 0, 13, 0);
             btnStatus.Name = "btnStatus";
             btnStatus.Size = new Size(183, 38);
@@ -1022,7 +1004,7 @@
             btnHapus.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btnHapus.ForeColor = Color.FromArgb(214, 69, 65);
             btnHapus.HoverColor = Color.FromArgb(253, 236, 235);
-            btnHapus.Location = new Point(409, 12);
+            btnHapus.Location = new Point(196, 12);
             btnHapus.Margin = new Padding(0);
             btnHapus.Name = "btnHapus";
             btnHapus.Size = new Size(117, 38);
@@ -1148,7 +1130,6 @@
         private RoundedButtonUI btnGanti;
         private RoundedButtonUI btnBatalGanti;
         private System.Windows.Forms.FlowLayoutPanel flowAksi;
-        private RoundedButtonUI btnResetPw;
         private RoundedButtonUI btnStatus;
         private RoundedButtonUI btnHapus;
         private System.Windows.Forms.Label lblKelolaJudul;

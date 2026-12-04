@@ -57,7 +57,7 @@ namespace GUedang
             dgvUser.CellClick += DgvUser_CellClick;
             btnResetTambah.Click += (s, e) => KosongkanFormTambah();
             btnBatalGanti.Click += (s, e) => KosongkanPilihan();
-            btnResetPw.Click += (s, e) => ResetPassword();
+           
 
             MuatTabel();
             KosongkanPilihan();
@@ -226,7 +226,7 @@ namespace GUedang
         private void AturTombolPilihan(bool aktif)
         {
             btnGanti.Enabled = aktif;
-            btnResetPw.Enabled = aktif;
+           
             btnStatus.Enabled = aktif;
             btnHapus.Enabled = aktif;
         }

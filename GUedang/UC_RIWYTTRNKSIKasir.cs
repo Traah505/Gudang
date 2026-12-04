@@ -61,7 +61,7 @@ namespace GUedang
             // nilai awal filter
             _loading = true;
             cmbRentang.SelectedIndex = 0;   // Hari ini
-            cmbMetode.SelectedIndex = 0;    // Semua metode
+           
             ApplyRentang();
             _loading = false;
 
@@ -69,7 +69,7 @@ namespace GUedang
             cmbRentang.SelectedIndexChanged += (s, ev) => { ApplyRentang(); Muat(); };
             dtpDari.ValueChanged += (s, ev) => { if (!_loading && IsPeriodeManual()) Muat(); };
             dtpSampai.ValueChanged += (s, ev) => { if (!_loading && IsPeriodeManual()) Muat(); };
-            cmbMetode.SelectedIndexChanged += (s, ev) => Muat();
+           
             txtCari.TextChanged += (s, ev) => Muat();
 
             dgvRiwayat.SelectionChanged += dgvRiwayat_SelectionChanged;
@@ -131,7 +131,7 @@ namespace GUedang
             }
 
             string cari = txtCari.Text.Trim();
-            string metode = cmbMetode.SelectedItem?.ToString() ?? "Semua metode";
+          
             string kodeLama = _kodeDipilihDariLuar
                               ?? (dgvRiwayat.SelectedRows.Count > 0 ? (dgvRiwayat.SelectedRows[0].Tag as Transaksi)?.Kode : null)
                               ?? "";
@@ -139,7 +139,7 @@ namespace GUedang
 
             _tampil = TransaksiStore.GetByPeriode(dtpDari.Value, dtpSampai.Value)
                 .Where(t => (!FilterKasirIni || t.Kasir.Equals(NamaKasir, StringComparison.OrdinalIgnoreCase))
-                         && (metode == "Semua metode" || t.Metode.Equals(metode, StringComparison.OrdinalIgnoreCase))
+                        
                          && (cari.Length == 0
                              || t.Kode.Contains(cari, StringComparison.OrdinalIgnoreCase)
                              || t.Kasir.Contains(cari, StringComparison.OrdinalIgnoreCase)))

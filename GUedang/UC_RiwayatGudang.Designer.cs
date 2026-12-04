@@ -486,7 +486,7 @@
             txtCari.Location = new Point(1113, 35);
             txtCari.Margin = new Padding(0);
             txtCari.Name = "txtCari";
-            txtCari.PlaceholderText = "Cari barang / keterangan...";
+            txtCari.PlaceholderText = "Cari barang";
             txtCari.Size = new Size(331, 34);
             txtCari.TabIndex = 6;
             // 

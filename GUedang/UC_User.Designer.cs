@@ -82,7 +82,6 @@
             btnBatalGanti = new RoundedButtonUI();
             ChkBox2 = new CheckBox();
             flowAksi = new FlowLayoutPanel();
-            btnResetPw = new RoundedButtonUI();
             btnStatus = new RoundedButtonUI();
             btnHapus = new RoundedButtonUI();
             lblKelolaJudul = new Label();
@@ -996,7 +995,6 @@
             // 
             flowAksi.BackColor = Color.White;
             tlpKelola.SetColumnSpan(flowAksi, 2);
-            flowAksi.Controls.Add(btnResetPw);
             flowAksi.Controls.Add(btnStatus);
             flowAksi.Controls.Add(btnHapus);
             flowAksi.Location = new Point(0, 111);
@@ -1031,8 +1029,8 @@
             btnStatus.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btnStatus.ForeColor = Color.FromArgb(30, 136, 229);
             btnStatus.HoverColor = Color.FromArgb(225, 240, 255);
-            btnStatus.Location = new Point(149, 7);
-            btnStatus.Margin = new Padding(0, 0, 9, 0);
+            btnStatus.Location = new Point(213, 12);
+            btnStatus.Margin = new Padding(0, 0, 13, 0);
             btnStatus.Name = "btnStatus";
             btnStatus.Size = new Size(128, 23);
             btnStatus.TabIndex = 1;
@@ -1048,7 +1046,7 @@
             btnHapus.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             btnHapus.ForeColor = Color.FromArgb(214, 69, 65);
             btnHapus.HoverColor = Color.FromArgb(253, 236, 235);
-            btnHapus.Location = new Point(286, 7);
+            btnHapus.Location = new Point(409, 12);
             btnHapus.Margin = new Padding(0);
             btnHapus.Name = "btnHapus";
             btnHapus.Size = new Size(82, 23);
@@ -1175,7 +1173,6 @@
         private RoundedButtonUI btnGanti;
         private RoundedButtonUI btnBatalGanti;
         private System.Windows.Forms.FlowLayoutPanel flowAksi;
-        private RoundedButtonUI btnResetPw;
         private RoundedButtonUI btnStatus;
         private RoundedButtonUI btnHapus;
         private System.Windows.Forms.Label lblKelolaJudul;

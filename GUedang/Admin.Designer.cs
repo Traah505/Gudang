@@ -77,9 +77,9 @@
             pictureBox1.BackColor = Color.Transparent;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(-17, -17);
-            pictureBox1.Margin = new Padding(1, 1, 1, 1);
+            pictureBox1.Margin = new Padding(1);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(179, 171);
+            pictureBox1.Size = new Size(175, 110);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
@@ -113,7 +113,7 @@
             pictureBox2.BackColor = Color.Transparent;
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
             pictureBox2.Location = new Point(314, 21);
-            pictureBox2.Margin = new Padding(1, 1, 1, 1);
+            pictureBox2.Margin = new Padding(1);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(46, 31);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
@@ -135,7 +135,7 @@
             // 
             pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
             pictureBox3.Location = new Point(137, 0);
-            pictureBox3.Margin = new Padding(1, 1, 1, 1);
+            pictureBox3.Margin = new Padding(1);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(830, 79);
             pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;

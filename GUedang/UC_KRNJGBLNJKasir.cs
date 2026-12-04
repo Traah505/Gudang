@@ -908,5 +908,10 @@ namespace GUedang
         // handler yang dirujuk Designer (hapus jika sudah ada di file Anda)
         // Designer menulis "tlpRoot.Paint += tlpRoot_Paint", jadi method ini harus ada walau kosong.
         private void tlpRoot_Paint(object? sender, PaintEventArgs e) { }
+
+        private void btnBayar_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

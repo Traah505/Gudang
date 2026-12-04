@@ -59,10 +59,9 @@
             // 
             panelKasirHalaman.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panelKasirHalaman.BackColor = Color.WhiteSmoke;
-            panelKasirHalaman.Location = new Point(0, 120);
-            panelKasirHalaman.Margin = new Padding(4, 5, 4, 5);
+            panelKasirHalaman.Location = new Point(0, 72);
             panelKasirHalaman.Name = "panelKasirHalaman";
-            panelKasirHalaman.Size = new Size(1087, 598);
+            panelKasirHalaman.Size = new Size(761, 359);
             panelKasirHalaman.TabIndex = 7;
             // 
             // panelGradient2
@@ -180,19 +179,19 @@
             panel1.Controls.Add(pictureBox2);
             panel1.Controls.Add(pictureBox5);
             panel1.Location = new Point(0, 0);
-            panel1.Margin = new Padding(4, 5, 4, 5);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1087, 137);
+            panel1.Size = new Size(761, 82);
             panel1.TabIndex = 6;
             panel1.Paint += panel1_Paint_1;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(-32, -53);
+            pictureBox1.Location = new Point(-17, -17);
+            pictureBox1.Margin = new Padding(2, 2, 2, 2);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(279, 367);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.Size = new Size(175, 110);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 4;
             pictureBox1.TabStop = false;
             pictureBox1.Click += pictureBox1_Click;
@@ -200,10 +199,9 @@
             // panel2
             // 
             panel2.BackColor = Color.Black;
-            panel2.Location = new Point(424, 20);
-            panel2.Margin = new Padding(4, 5, 4, 5);
+            panel2.Location = new Point(297, 12);
             panel2.Name = "panel2";
-            panel2.Size = new Size(7, 90);
+            panel2.Size = new Size(5, 54);
             panel2.TabIndex = 0;
             // 
             // roundedButton1
@@ -213,10 +211,9 @@
             roundedButton1.FlatAppearance.BorderSize = 0;
             roundedButton1.FlatStyle = FlatStyle.Flat;
             roundedButton1.ForeColor = Color.White;
-            roundedButton1.Location = new Point(884, 37);
-            roundedButton1.Margin = new Padding(4, 5, 4, 5);
+            roundedButton1.Location = new Point(619, 22);
             roundedButton1.Name = "roundedButton1";
-            roundedButton1.Size = new Size(199, 60);
+            roundedButton1.Size = new Size(139, 36);
             roundedButton1.TabIndex = 7;
             roundedButton1.Text = "Keluar";
             roundedButton1.UseVisualStyleBackColor = false;
@@ -226,9 +223,10 @@
             // 
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
-            label2.Location = new Point(449, 102);
+            label2.Location = new Point(314, 61);
+            label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(182, 25);
+            label2.Size = new Size(120, 15);
             label2.TabIndex = 5;
             label2.Text = "Selamat datang, Kasir";
             // 
@@ -236,10 +234,9 @@
             // 
             lblKasir1.BackColor = Color.Transparent;
             lblKasir1.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblKasir1.Location = new Point(521, 35);
-            lblKasir1.Margin = new Padding(4, 0, 4, 0);
+            lblKasir1.Location = new Point(365, 21);
             lblKasir1.Name = "lblKasir1";
-            lblKasir1.Size = new Size(331, 57);
+            lblKasir1.Size = new Size(232, 34);
             lblKasir1.TabIndex = 3;
             lblKasir1.Text = "Kasir ";
             lblKasir1.Click += lblKasir1_Click;
@@ -248,9 +245,10 @@
             // 
             pictureBox2.BackColor = Color.Transparent;
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(449, 35);
+            pictureBox2.Location = new Point(314, 21);
+            pictureBox2.Margin = new Padding(2, 2, 2, 2);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(66, 53);
+            pictureBox2.Size = new Size(46, 32);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 6;
             pictureBox2.TabStop = false;
@@ -259,23 +257,23 @@
             // 
             pictureBox5.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pictureBox5.Image = (Image)resources.GetObject("pictureBox5.Image");
-            pictureBox5.Location = new Point(71, 0);
+            pictureBox5.Location = new Point(50, 0);
+            pictureBox5.Margin = new Padding(2, 2, 2, 2);
             pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(1016, 137);
+            pictureBox5.Size = new Size(711, 82);
             pictureBox5.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox5.TabIndex = 8;
             pictureBox5.TabStop = false;
             // 
             // Kasir
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Transparent;
             Controls.Add(panel1);
             Controls.Add(panelKasirHalaman);
-            Margin = new Padding(4, 5, 4, 5);
             Name = "Kasir";
-            Size = new Size(1087, 718);
+            Size = new Size(761, 431);
             Load += Kasir_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();

@@ -330,5 +330,16 @@ namespace GUedang
         {
             txtPass.UseSystemPasswordChar = !ChkBox1.Checked;
         }
+
+        private void checkBox2_CheckedChanged(object sender, EventArgs e)
+        {
+            txtBaru.UseSystemPasswordChar = !ChkBox2.Checked;
+            txtLama.UseSystemPasswordChar = !ChkBox2.Checked;
+        }
+
+        private void flowGanti_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

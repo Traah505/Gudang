@@ -21,7 +21,7 @@ namespace GUedang
         public static string BuatTeks(Transaksi t)
         {
             var sb = new StringBuilder();
-            sb.AppendLine(Tengah("SMK MART"));
+            sb.AppendLine(Tengah("ProSMart"));
             sb.AppendLine(Tengah("Struk Penjualan"));
             sb.AppendLine(Garis('='));
             sb.AppendLine("No    : " + t.Kode);

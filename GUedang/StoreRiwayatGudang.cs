@@ -105,7 +105,8 @@ namespace GUedang
         }
 
         public static void Catat(string jenis, string kode, string nama, int jumlah,
-                                 int stokAkhir, string pihak = "", string keterangan = "")
+                          int stokAkhir, string pihak = "", string keterangan = "",
+                          string? oleh = null)
         {
             lock (_lock)
             {
@@ -120,7 +121,7 @@ namespace GUedang
                     StokAkhir = stokAkhir,
                     Pihak = pihak,
                     Keterangan = keterangan,
-                    Oleh = Pelaku
+                    Oleh = oleh ?? Pelaku
                 });
                 Simpan(data);
             }

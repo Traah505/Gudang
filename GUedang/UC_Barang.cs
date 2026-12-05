@@ -10,6 +10,10 @@ namespace GUedang
         private Barang? _terpilih;          // barang yang sedang diedit (null = mode tambah)
         private bool _loading;
 
+        // kotak "Kedaluwarsa" menggantikan kotak "Satuan" (dibuat lewat kode saat dimuat)
+        private DateTimePicker dtpKedaluwarsa = new();
+        private Label? lblKedaluwarsa;
+
         public UC_Barang()
         {
             InitializeComponent();
@@ -37,6 +41,9 @@ namespace GUedang
             // Kontrol sisa di designer yang tidak dipakai
             textBox1.Visible = false;
 
+            // kotak Satuan -> Kedaluwarsa
+            GantiSatuanJadiKedaluwarsa();
+
             // event
             txtCari.TextChanged += (s, ev) => MuatData();
             btnSemua.Click += (s, ev) => SetFilter("Semua");
@@ -58,6 +65,7 @@ namespace GUedang
             txtJual.Leave += (s, ev) => FormatRupiah(txtJual);
             txtBeli.KeyPress += HanyaAngka;
             txtJual.KeyPress += HanyaAngka;
+            txtKategori.TextChanged += (s, ev) => PerbaruiLabelKedaluwarsa();
 
             // rata kanan kolom angka
             foreach (var c in new[] { colBeli, colJual, colStok, colMin })
@@ -65,6 +73,93 @@ namespace GUedang
 
             ResetForm();
             MuatData();
+        }
+
+        // ================= KOTAK KEDALUWARSA =================
+        // Kotak Satuan dicabut, diganti pemilih tanggal di posisi yang sama.
+        private void GantiSatuanJadiKedaluwarsa()
+        {
+            Control? induk = txtSatuan.Parent;
+            if (induk == null) return;
+
+            var dtp = new DateTimePicker
+            {
+                Format = DateTimePickerFormat.Short,
+                ShowCheckBox = true,     // tidak dicentang = tanpa tanggal
+                Checked = false,
+                Font = txtSatuan.Font,
+                Margin = txtSatuan.Margin,
+                Size = txtSatuan.Size,
+                Location = txtSatuan.Location,
+                TabIndex = txtSatuan.TabIndex
+            };
+            if (txtSatuan.Dock != DockStyle.None) dtp.Dock = txtSatuan.Dock;
+            else dtp.Anchor = txtSatuan.Anchor;
+
+            if (induk is TableLayoutPanel tlp)
+            {
+                var sel = tlp.GetCellPosition(txtSatuan);
+                int kolSpan = tlp.GetColumnSpan(txtSatuan);
+                int barisSpan = tlp.GetRowSpan(txtSatuan);
+                tlp.Controls.Remove(txtSatuan);
+                tlp.Controls.Add(dtp, sel.Column, sel.Row);
+                tlp.SetColumnSpan(dtp, kolSpan);
+                tlp.SetRowSpan(dtp, barisSpan);
+            }
+            else
+            {
+                int urutan = induk.Controls.GetChildIndex(txtSatuan);
+                induk.Controls.Remove(txtSatuan);
+                induk.Controls.Add(dtp);
+                induk.Controls.SetChildIndex(dtp, urutan);
+            }
+            dtpKedaluwarsa = dtp;
+
+            lblKedaluwarsa = CariLabel(this, "Satuan");
+
+            new ToolTip().SetToolTip(dtp,
+                "Centang lalu pilih tanggal.\nWajib untuk kategori yang bisa kedaluwarsa (makanan, minuman, dll.) saat barang diberi stok.\n" +
+                "Pada tanggal itu stoknya keluar otomatis.");
+            PerbaruiLabelKedaluwarsa();
+        }
+
+        private static Label? CariLabel(Control induk, string teks)
+        {
+            foreach (Control c in induk.Controls)
+            {
+                if (c is Label l && l.Text.Trim() == teks) return l;
+                var hasil = CariLabel(c, teks);
+                if (hasil != null) return hasil;
+            }
+            return null;
+        }
+
+        // tanda * = wajib diisi untuk kategori yang bisa kedaluwarsa
+        private void PerbaruiLabelKedaluwarsa()
+        {
+            if (lblKedaluwarsa == null) return;
+            lblKedaluwarsa.Text = AturanKedaluwarsa.BisaKedaluwarsa(txtKategori.Text)
+                ? "Kedaluwarsa *" : "Kedaluwarsa";
+        }
+
+        // validasi tanggal untuk stok yang akan masuk; exp = tanggal yang dipakai (null jika tidak ada)
+        private bool CekKedaluwarsa(string kategori, int stokMasuk, out DateTime? exp)
+        {
+            exp = dtpKedaluwarsa.Checked ? dtpKedaluwarsa.Value.Date : null;
+
+            if (stokMasuk <= 0) { exp = null; return true; }   // tidak ada stok masuk, tanggal tidak dipakai
+
+            if (AturanKedaluwarsa.BisaKedaluwarsa(kategori) && exp == null)
+            {
+                Peringatan("Kategori ini bisa kedaluwarsa.\nCentang kotak Kedaluwarsa dan pilih tanggalnya.", dtpKedaluwarsa);
+                return false;
+            }
+            if (exp != null && exp.Value <= DateTime.Today)
+            {
+                Peringatan("Tanggal kedaluwarsa harus setelah hari ini.", dtpKedaluwarsa);
+                return false;
+            }
+            return true;
         }
 
         // ================= DATA / TABEL =================
@@ -152,12 +247,25 @@ namespace GUedang
             txtKode.Text = b.Kode;
             txtNama.Text = b.Nama;
             txtKategori.Text = b.Kategori;
-            txtSatuan.Text = b.Satuan;
             nudStok.Enabled = false;   // mode ubah: stok hanya ditampilkan
             nudStok.Value = Math.Min(b.Stok, nudStok.Maximum);
             nudMin.Value = Math.Min(b.StokMinimum, nudMin.Maximum);
             txtBeli.Text = b.HargaBeli.ToString("N0", _id);
             txtJual.Text = b.HargaJual.ToString("N0", _id);
+
+            // kedaluwarsa terdekat dari stok yang masih ada (hanya ditampilkan)
+            var terdekat = LapisanStokStore.Lapisan(b.Kode)
+                .Where(l => l.Sisa > 0 && l.Kedaluwarsa.HasValue)
+                .OrderBy(l => l.Kedaluwarsa).FirstOrDefault();
+            dtpKedaluwarsa.Enabled = false;
+            if (terdekat != null)
+            {
+                dtpKedaluwarsa.Value = terdekat.Kedaluwarsa!.Value;
+                dtpKedaluwarsa.Checked = true;
+            }
+            else dtpKedaluwarsa.Checked = false;
+
+            PerbaruiLabelKedaluwarsa();
             HitungMargin();
         }
 
@@ -171,13 +279,17 @@ namespace GUedang
             txtKode.Text = BarangStore.BuatKode();
             txtNama.Clear();
             txtKategori.Clear();
-            txtSatuan.Clear();
             nudStok.Enabled = true;    // mode tambah: admin boleh mengisi stok awal
             nudStok.Value = 0;
             nudMin.Value = 0;
             txtBeli.Clear();
             txtJual.Clear();
             lblMargin.Text = "Margin: -";
+
+            dtpKedaluwarsa.Enabled = true;
+            dtpKedaluwarsa.Value = DateTime.Today.AddMonths(6);
+            dtpKedaluwarsa.Checked = false;
+            PerbaruiLabelKedaluwarsa();
 
             dgvBarang.ClearSelection();
             txtNama.Focus();
@@ -187,10 +299,9 @@ namespace GUedang
         {
             string nama = txtNama.Text.Trim();
             string kategori = txtKategori.Text.Trim();
-            string satuan = txtSatuan.Text.Trim();
             decimal beli = ParseRupiah(txtBeli.Text);
             decimal jual = ParseRupiah(txtJual.Text);
-            int stokIsi = (int)nudStok.Value;   // stok yang diisi admin (hanya di mode tambah)
+            int stokIsi = _terpilih == null ? (int)nudStok.Value : 0;   // stok baru hanya bisa diisi saat tambah
 
             if (nama.Length == 0) { Peringatan("Nama barang wajib diisi.", txtNama); return; }
             if (beli <= 0) { Peringatan("Harga beli harus lebih dari 0.", txtBeli); return; }
@@ -207,17 +318,19 @@ namespace GUedang
                     return;
                 }
                 // nama sama = barang yang sama dengan harga baru, masuk antrian FIFO
-                DaftarkanHargaBaru(sama, beli, jual, stokIsi);
+                if (!CekKedaluwarsa(sama.Kategori, stokIsi, out DateTime? expSama)) return;
+                DaftarkanHargaBaru(sama, beli, jual, stokIsi, expSama);
                 return;
             }
 
             if (kategori.Length == 0) { Peringatan("Kategori wajib diisi.", txtKategori); return; }
-            if (satuan.Length == 0) { Peringatan("Satuan wajib diisi (mis. pcs, dus, kg).", txtSatuan); return; }
 
             if (jual < beli &&
                 MessageBox.Show("Harga jual lebih rendah dari harga beli (rugi). Tetap simpan?",
                     "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
+
+            if (!CekKedaluwarsa(kategori, stokIsi, out DateTime? exp)) return;
 
             var lama = BarangStore.GetByKode(txtKode.Text);
 
@@ -229,7 +342,7 @@ namespace GUedang
                 Kode = txtKode.Text,
                 Nama = nama,
                 Kategori = kategori,
-                Satuan = satuan,
+                Satuan = lama?.Satuan ?? "pcs",
                 HargaBeli = beli,
                 HargaJual = jual,
                 Stok = lama?.Stok ?? stokIsi,    // barang baru = stok awal dari admin, edit = stok tidak berubah
@@ -248,7 +361,7 @@ namespace GUedang
             else if (stokIsi > 0)
             {
                 // stok awal dari admin = lapisan pertama di antrian FIFO
-                LapisanStokStore.TambahLapisan(barang.Kode, stokIsi, beli, jual, "Stok awal", "Diinput admin");
+                LapisanStokStore.TambahLapisan(barang.Kode, stokIsi, beli, jual, "Stok awal", "Diinput admin", exp);
                 StoreRiwayatGudang.CatatAtauPerbarui("Masuk", barang.Kode, barang.Nama,
                     stokIsi, stokIsi, "Stok awal (admin)", "");
             }
@@ -262,7 +375,7 @@ namespace GUedang
 
         // nama sama = barang yang sama dengan harga baru. Stok yang diisi (jika ada)
         // jadi lapisan baru, antri di belakang stok lama.
-        private void DaftarkanHargaBaru(Barang ada, decimal beli, decimal jual, int stok)
+        private void DaftarkanHargaBaru(Barang ada, decimal beli, decimal jual, int stok, DateTime? exp)
         {
             if (stok == 0 && ada.HargaBeli == beli && ada.HargaJual == jual)
             {
@@ -277,7 +390,10 @@ namespace GUedang
                 $"Harga beli : Rp {ada.HargaBeli.ToString("N0", _id)}  →  Rp {beli.ToString("N0", _id)}\n" +
                 $"Harga jual : Rp {ada.HargaJual.ToString("N0", _id)}  →  Rp {jual.ToString("N0", _id)}\n";
             if (stok > 0)
+            {
                 pesan += $"Tambah stok: +{stok} {ada.Satuan}\n";
+                if (exp != null) pesan += $"Kedaluwarsa: {exp.Value:dd/MM/yyyy}\n";
+            }
             pesan += "\nStok yang ada tetap dijual dengan harga lama sampai habis.\n" +
                      "Stok baru memakai harga ini dan antri di belakangnya.";
 
@@ -306,7 +422,7 @@ namespace GUedang
             if (stok > 0)
             {
                 BarangStore.TambahStok(ada.Kode, stok, beli);
-                LapisanStokStore.TambahLapisan(ada.Kode, stok, beli, jual, "Tambah stok", "Diinput admin");
+                LapisanStokStore.TambahLapisan(ada.Kode, stok, beli, jual, "Tambah stok", "Diinput admin", exp);
                 int stokAkhir = BarangStore.GetByKode(ada.Kode)?.Stok ?? 0;
                 StoreRiwayatGudang.CatatAtauPerbarui("Masuk", ada.Kode, ada.Nama,
                     stok, stokAkhir, "Tambah stok (admin)", "");

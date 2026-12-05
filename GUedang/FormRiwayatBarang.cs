@@ -24,7 +24,7 @@ namespace GUedang
             var sub2 = Judul("Riwayat stok masuk dan perubahan harga", 10.5F);
 
             var dgvLapisan = BuatGrid("No", "Tanggal masuk", "Sumber", "Jumlah awal", "Sisa",
-                                      "Harga beli", "Harga jual", "Status");
+                                      "Harga beli", "Harga jual","Kedaluwarsa ","Status");
             dgvLapisan.Columns[0].FillWeight = 30;
             var dgvRiwayat = BuatGrid("Tanggal", "Kejadian", "Keterangan");
             dgvRiwayat.Columns[2].FillWeight = 200;
@@ -35,14 +35,17 @@ namespace GUedang
             foreach (var l in LapisanStokStore.Lapisan(kode))
             {
                 string status; Color warna;
-                if (l.Sisa <= 0) { status = "Habis terjual"; warna = Color.Gray; }
+                if (l.Sisa <= 0 && l.Dibuang > 0) { status = $"Kedaluwarsa (dibuang {l.Dibuang})"; warna = Color.FromArgb(210, 50, 50); }
+                else if (l.Sisa <= 0) { status = "Habis terjual"; warna = Color.Gray; }
                 else if (!sudahAdaAktif) { status = "Sedang dijual"; warna = Color.FromArgb(40, 140, 90); sudahAdaAktif = true; }
                 else { status = "Antri"; warna = Color.RoyalBlue; }
 
+                string tglExp = l.Kedaluwarsa.HasValue ? l.Kedaluwarsa.Value.ToString("dd/MM/yyyy") : "-";
                 int i = dgvLapisan.Rows.Add(no++, l.Tanggal.ToString("dd/MM/yyyy HH:mm"), l.Sumber,
-                    l.JumlahAwal, l.Sisa, l.HargaBeli.ToString("N0", _id), l.HargaJual.ToString("N0", _id), status);
-                dgvLapisan.Rows[i].Cells[7].Style.ForeColor = warna;
-                dgvLapisan.Rows[i].Cells[7].Style.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
+                    l.JumlahAwal, l.Sisa, l.HargaBeli.ToString("N0", _id), l.HargaJual.ToString("N0", _id),
+                    tglExp, status);
+                dgvLapisan.Rows[i].Cells[8].Style.ForeColor = warna;
+                dgvLapisan.Rows[i].Cells[8].Style.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
             }
 
             // ---- riwayat kejadian ----
@@ -50,9 +53,10 @@ namespace GUedang
             foreach (var l in LapisanStokStore.Lapisan(kode))
             {
                 string tambahan = string.IsNullOrWhiteSpace(l.Keterangan) ? "" : $"  ({l.Keterangan})";
+                string exp = l.Kedaluwarsa.HasValue ? $", kedaluwarsa {l.Kedaluwarsa.Value:dd/MM/yyyy}" : "";
                 kejadian.Add((l.Tanggal, l.Sumber == "Stok awal" ? "Stok awal" : "Stok masuk",
                     $"+{l.JumlahAwal} {satuan}, harga beli Rp {l.HargaBeli.ToString("N0", _id)}, " +
-                    $"harga jual Rp {l.HargaJual.ToString("N0", _id)}{tambahan}"));
+                    $"harga jual Rp {l.HargaJual.ToString("N0", _id)}{exp}{tambahan}"));
             }
             foreach (var p in LapisanStokStore.Peristiwa(kode))
                 kejadian.Add((p.Tanggal, p.Jenis,

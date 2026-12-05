@@ -133,6 +133,14 @@ namespace GUedang
                 return;
             }
 
+            // barang yang bisa kedaluwarsa: tanggal kedaluwarsa stok yang masuk wajib diisi
+            DateTime? kedaluwarsa = null;
+            if (AturanKedaluwarsa.BisaKedaluwarsa(_terpilih.Kategori))
+            {
+                kedaluwarsa = FormKedaluwarsa.Tanya(FindForm(), _terpilih.Nama);
+                if (kedaluwarsa == null) return;   // dibatalkan
+            }
+
             string supplier = txtSupplier.Text.Trim();
             string keterangan = txtKeterangan.Text.Trim();
 
@@ -148,18 +156,14 @@ namespace GUedang
             // stok baru = lapisan baru, antri di belakang stok lama
             decimal hargaJual = BarangStore.GetByKode(_terpilih.Kode)?.HargaJual ?? 0;
             LapisanStokStore.TambahLapisan(_terpilih.Kode, jumlah, harga, hargaJual,
-                "Barang masuk", supplier);
+                "Barang masuk", supplier, kedaluwarsa);
 
             int stokAkhir = BarangStore.GetByKode(_terpilih.Kode)?.Stok ?? 0;
 
             // lengkapi riwayat yang dibaca halaman Riwayat Gudang (admin)
             StoreRiwayatGudang.CatatAtauPerbarui("Masuk", _terpilih.Kode, _terpilih.Nama,
                 jumlah, stokAkhir, supplier, keterangan);
-            AktivitasStore.Catat(
-    Session.UserAktif.Nama,
-    "Gudang",
-    "Barang masuk | " + supplier + " | " + jumlah + " pcs | " + _terpilih.Kode + " - " + _terpilih.Nama
-);
+
             // riwayat khusus halaman Barang Masuk
             BarangMasukStore.Tambah(new BarangMasuk
             {

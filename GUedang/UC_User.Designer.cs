@@ -1007,19 +1007,7 @@
             // 
             // btnResetPw
             // 
-            btnResetPw.BackColor = Color.White;
-            btnResetPw.BorderColor = Color.FromArgb(30, 136, 229);
-            btnResetPw.FlatStyle = FlatStyle.Flat;
-            btnResetPw.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-            btnResetPw.ForeColor = Color.FromArgb(30, 136, 229);
-            btnResetPw.HoverColor = Color.FromArgb(225, 240, 255);
-            btnResetPw.Location = new Point(0, 7);
-            btnResetPw.Margin = new Padding(0, 0, 9, 0);
-            btnResetPw.Name = "btnResetPw";
-            btnResetPw.Size = new Size(140, 23);
-            btnResetPw.TabIndex = 0;
-            btnResetPw.Text = "Reset Password";
-            btnResetPw.UseVisualStyleBackColor = false;
+           
             // 
             // btnStatus
             // 

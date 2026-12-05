@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.ComponentModel;
+using System.Text.Json;
 
 namespace GUedang
 {
@@ -12,18 +13,19 @@ namespace GUedang
         public int Sisa { get; set; }
         public decimal HargaBeli { get; set; }
         public decimal HargaJual { get; set; }
-        public string Sumber { get; set; } = "";       // "Stok awal" | "Barang masuk"
+        public string Sumber { get; set; } = "";       // "Stok awal" | "Barang masuk" | "Tambah stok"
         public string Keterangan { get; set; } = "";
+        public DateTime? Kedaluwarsa { get; set; }     // null = tidak punya tanggal kedaluwarsa
+        public int Dibuang { get; set; }               // jumlah yang dikeluarkan otomatis karena kedaluwarsa
     }
 
     public class PeristiwaHarga
     {
         public DateTime Tanggal { get; set; } = DateTime.Now;
         public string Kode { get; set; } = "";
-        public string Jenis { get; set; } = "";        // "Harga jual naik" | "Harga jual turun"
+        public string Jenis { get; set; } = "";
         public decimal HargaLama { get; set; }
         public decimal HargaBaru { get; set; }
-
         public string Keterangan { get; set; } = "";
     }
 
@@ -42,6 +44,40 @@ namespace GUedang
         public List<PeristiwaHarga> Peristiwa { get; set; } = new();
     }
 
+    /// <summary>Kategori yang barangnya bisa kedaluwarsa (tanggal wajib diisi). Tambah/ubah sesuai tokomu.</summary>
+    public static class AturanKedaluwarsa
+    {
+        private static readonly string[] KataKunci =
+        {
+            "makanan", "minuman", "bumbu", "snack", "camilan", "roti", "kue", "susu",
+            "obat", "vitamin", "frozen", "beku", "buah", "sayur", "daging", "ikan", "telur"
+        };
+
+        public static bool BisaKedaluwarsa(string? kategori)
+        {
+            if (string.IsNullOrWhiteSpace(kategori)) return false;
+            return KataKunci.Any(k => kategori.Contains(k, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    /// <summary>Mengecek tiap menit dan saat aplikasi dibuka: stok yang sudah kedaluwarsa dikeluarkan sendiri.</summary>
+    public static class PenjagaKedaluwarsa
+    {
+        private static System.Windows.Forms.Timer? _timer;
+
+        public static void Mulai()
+        {
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+            if (_timer != null) return;
+
+            LapisanStokStore.KeluarkanKedaluwarsa();
+
+            _timer = new System.Windows.Forms.Timer { Interval = 60_000 };
+            _timer.Tick += (s, e) => LapisanStokStore.KeluarkanKedaluwarsa();
+            _timer.Start();
+        }
+    }
+
     public static class LapisanStokStore
     {
         private static readonly object _lock = new();
@@ -49,7 +85,7 @@ namespace GUedang
         private static readonly string _file = Path.Combine(_folder, "lapisan_stok.json");
         private static readonly JsonSerializerOptions _opt = new() { WriteIndented = true };
         private static DataLapisan? _cache;
-        
+        private static bool _sedangProses;
 
         private static bool Sama(string a, string b) =>
             a.Equals(b, StringComparison.OrdinalIgnoreCase);
@@ -80,6 +116,7 @@ namespace GUedang
         /// <summary>Harga jual yang berlaku sekarang (lapisan tertua yang masih ada sisa).</summary>
         public static decimal HargaJualAktif(string kode)
         {
+            KeluarkanKedaluwarsa();
             Sinkronkan(kode);
             lock (_lock)
             {
@@ -94,6 +131,7 @@ namespace GUedang
         /// <summary>Pratinjau: jumlah ini akan diambil dari lapisan mana saja (belum mengubah apa pun).</summary>
         public static List<AlokasiFifo> HitungFifo(string kode, int qty)
         {
+            KeluarkanKedaluwarsa();
             Sinkronkan(kode);
             var hasil = new List<AlokasiFifo>();
             lock (_lock)
@@ -163,7 +201,8 @@ namespace GUedang
 
         /// <summary>Stok baru masuk = lapisan baru, antri di belakang stok lama.</summary>
         public static void TambahLapisan(string kode, int jumlah, decimal hargaBeli, decimal hargaJual,
-                                         string sumber = "Barang masuk", string keterangan = "")
+                                         string sumber = "Barang masuk", string keterangan = "",
+                                         DateTime? kedaluwarsa = null)
         {
             if (jumlah <= 0) return;
             lock (_lock)
@@ -178,7 +217,8 @@ namespace GUedang
                     HargaBeli = hargaBeli,
                     HargaJual = hargaJual,
                     Sumber = sumber,
-                    Keterangan = keterangan
+                    Keterangan = keterangan,
+                    Kedaluwarsa = kedaluwarsa?.Date
                 });
                 Simpan(d);
             }
@@ -221,6 +261,7 @@ namespace GUedang
                 Simpan(d);
             }
         }
+
         /// <summary>
         /// Admin mendaftarkan harga baru untuk barang yang namanya sama.
         /// Lapisan stok yang sudah ada TIDAK diubah. Harga baru dipakai stok yang masuk berikutnya.
@@ -242,6 +283,93 @@ namespace GUedang
                 Simpan(d);
             }
         }
+
+        /// <summary>
+        /// Stok yang sudah mencapai tanggal kedaluwarsa dikeluarkan otomatis:
+        /// stok barang berkurang, dicatat di Barang Keluar dan Riwayat Gudang (oleh "Sistem").
+        /// Mengembalikan jumlah unit yang dikeluarkan.
+        /// </summary>
+        public static int KeluarkanKedaluwarsa()
+        {
+            if (_sedangProses) return 0;
+            DateTime hariIni = DateTime.Today;
+
+            List<string> daftarKode;
+            lock (_lock)
+            {
+                daftarKode = Load().Lapisan
+                    .Where(x => x.Sisa > 0 && x.Kedaluwarsa.HasValue && x.Kedaluwarsa.Value.Date <= hariIni)
+                    .Select(x => x.Kode)
+                    .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            }
+            if (daftarKode.Count == 0) return 0;
+
+            _sedangProses = true;
+            int totalDibuang = 0;
+            try
+            {
+                foreach (string kode in daftarKode)
+                {
+                    var barang = BarangStore.GetByKode(kode);
+                    if (barang == null) continue;
+
+                    Sinkronkan(kode);   // samakan lapisan dengan stok sebelum dikeluarkan
+
+                    List<LapisanStok> kedaluwarsa;
+                    lock (_lock)
+                    {
+                        kedaluwarsa = Load().Lapisan
+                            .Where(x => Sama(x.Kode, kode) && x.Sisa > 0 &&
+                                        x.Kedaluwarsa.HasValue && x.Kedaluwarsa.Value.Date <= hariIni)
+                            .OrderBy(x => x.Tanggal)
+                            .Select(Salin).ToList();
+                    }
+
+                    foreach (var l in kedaluwarsa)
+                    {
+                        int jumlah = l.Sisa;
+                        if (!BarangStore.UbahStok(kode, -jumlah)) continue;   // stok tidak cukup: jangan dipaksa
+
+                        lock (_lock)
+                        {
+                            var d = Load();
+                            var asli = d.Lapisan.FirstOrDefault(x => x.Id == l.Id);
+                            if (asli != null)
+                            {
+                                asli.Dibuang += asli.Sisa;
+                                asli.Sisa = 0;
+                                Simpan(d);
+                            }
+                        }
+
+                        string ket = "Otomatis: kedaluwarsa " + l.Kedaluwarsa!.Value.ToString("dd/MM/yyyy");
+                        int stokAkhir = BarangStore.GetByKode(kode)?.Stok ?? 0;
+
+                        BarangKeluarStore.Tambah(new BarangKeluar
+                        {
+                            Tanggal = DateTime.Now,
+                            Kode = kode,
+                            Nama = barang.Nama,
+                            Jumlah = jumlah,
+                            HargaBeli = l.HargaBeli,
+                            Tujuan = "Kadaluarsa",
+                            Keterangan = ket,
+                            Petugas = "Sistem"
+                        });
+                        StoreRiwayatGudang.Catat("Keluar", kode, barang.Nama, jumlah, stokAkhir,
+                            "Kadaluarsa", ket, "Sistem");
+
+                        totalDibuang += jumlah;
+                    }
+                }
+            }
+            finally
+            {
+                _sedangProses = false;
+            }
+            return totalDibuang;
+        }
+
         public static void HapusBarang(string kode)
         {
             lock (_lock)
@@ -275,7 +403,9 @@ namespace GUedang
             HargaBeli = l.HargaBeli,
             HargaJual = l.HargaJual,
             Sumber = l.Sumber,
-            Keterangan = l.Keterangan
+            Keterangan = l.Keterangan,
+            Kedaluwarsa = l.Kedaluwarsa,
+            Dibuang = l.Dibuang
         };
 
         private static DataLapisan Load()
